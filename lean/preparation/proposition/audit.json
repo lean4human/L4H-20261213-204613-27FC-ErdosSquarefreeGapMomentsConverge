@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "起点与原稿一致，Lean 的前四项对应原文的一、二、三、五，零号下标对应数值一。",
+      "clause": "en-sequence",
+      "conclusion": "Nat.nth 按递增次序列出满足谓词的数，因此相邻的 Lean 下标给出原文的相邻无平方因子整数。",
+      "definitions": "对自然数，Squarefree 等价于没有素数平方整除。零被四整除而排除，一满足该性质并且是首项。",
+      "dependencies": "Nat.nth 与 Squarefree 来自 Mathlib。冻结文件中的素数无限性和素数平方自由性支持此处枚举。",
+      "hypotheses": "序列由该谓词确定。素数无限且每个素数都无平方因子，保证枚举取任意下标都有定义。",
+      "nonvacuity": "所有素数均在枚举中，序列无末项。所以每个下标都有下一项，且每个间隔长度至少为一。",
+      "quantifiers": "原文的下标遍历全部正整数序号。Lean 遍历全部自然数序号，原文第 n 项等于 Lean 的第 n−1 项。",
+      "scope_and_credit": "1951 年式（23）及 E145 题干使用相同的递增无平方因子数序列。本站只改变枚举起始下标。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "数值零无法通过 Squarefree，闭区间的下端零不会产生额外项。数值一可计入，涵盖首个间隔。",
+      "clause": "zh-enumeration",
+      "conclusion": "编号平移同时作用在当前项和下一项，故每个相邻对的两端照常对应，原像中的每个下标只贡献一次。",
+      "definitions": "中文的素数平方整除判据对应 Squarefree。Finset 的原像取枚举函数的下标集，保留相邻项定义。",
+      "dependencies": "irreducible_iff_nat_prime 把素数假设换成不可约性，再由 Irreducible.squarefree 得到所需谓词。",
+      "hypotheses": "Nat.infinite_setOfPred_prime.mono 将素数无限性传给 Squarefree 谓词，再获得 Nat.nth 的单射性。",
+      "nonvacuity": "证明传给 preimage 的 injOn 来自整个无限序列的单射性，对任何给定截断值均成立。",
+      "quantifiers": "中文中所有正的无平方因子整数都由自然数下标覆盖，且每个数只出现一次，所以原像不会重复计入。",
+      "scope_and_credit": "1981 年第 176 页第 3 节明确写出序列从一开始。中文定义沿用该对象和 E145 的枚举范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零阶包含在内，所有正间隔的零次幂都是一，归一化计数趋于无平方因子整数密度六除以圆周率平方。",
+      "clause": "en-orders",
+      "conclusion": "存在有限实数极限正对应存在实数 β 使平均值收敛。题面询问存在性，所以 β 可由证明自行选择。",
+      "definitions": "阶数与极限值的类型均为实数，β 的量化在 α 之内，允许不同阶数有各自的极限值。",
+      "dependencies": "冻结目标使用实数序、实值邻域和 Real.rpow 来表达阶数限制与有限实数极限。此处语义来自 Mathlib。",
+      "hypotheses": "零小于等于 α 是阶数的唯一条件。可取非整数阶，且该处没有关于截断值或间隔大小的全局假设。",
+      "nonvacuity": "阶数的条件实际包含零、一和任意正的非整数，因而全称目标包含已知特例及超出已知范围的阶。",
+      "quantifiers": "Lean 先全称量化实数 α，再对满足零小于等于 α 的每个阶数分别量化实数 β。",
+      "scope_and_credit": "E145 明写 alpha 大于等于零。1965 年和 1981 年的正阶表述在补入由密度解决的零阶后覆盖该范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "α 等于零和任意严格正的非整数都纳入。负实数在蕴含的前件为假，故属于所问范围之外。",
+      "clause": "zh-orders",
+      "conclusion": "对每个满足前件的 α，后续存在量词要求该阶有有限实极限，极限值可随 α 改变。",
+      "definitions": "α 是整个间隔矩的固定指数。当截断变量趋向无穷时，α 保持固定，序列定义也不依赖 α。",
+      "dependencies": "Lean 通过实数类型和零的强制类型推断比较 α，后续 Real.rpow 保留实数阶运算的定义域。",
+      "hypotheses": "对允许的阶数没有上界。中文通过文字表达非负条件，行内公式只写符号 α，语义和英文一致。",
+      "nonvacuity": "可代入零阶核对归一化计数，也可代入四阶确认它仍需满足目标，且四阶超出 Chan 的定理范围。",
+      "quantifiers": "“对每个”对应 ∀，而“非负实数”对应实类型及零小于等于 α 的前件，涵盖每个允许的 α。",
+      "scope_and_credit": "中文覆盖与 Bloom 的 E145 索引一致。Chan 的书面定理只解决严格小于十五除以四的非负阶。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 x 等于三时枚举包含一、二、三，求和纳入从三到五的间隔。当 x 在三与四之间仍纳入它。",
+      "clause": "real-cutoff",
+      "conclusion": "Icc 的闭上端计入左端点正好等于 x 的项。幂函数中的下一项可以在 x 之外，保留跨越截断值的间隔。",
+      "definitions": "当 x 为正实数时，自然数值 s n 小于等于 x 当且仅当它小于等于非负自然下取整 ⌊x⌋₊。",
+      "dependencies": "Finset.Icc 提供闭区间，Finset.preimage 使用枚举单射得到有限原像，实数到自然数的下取整负责截断。",
+      "hypotheses": "Filter.atTop 最终满足 x 大于零，所以在原稿的正实数定义域内核对函数值便能确定该极限。",
+      "nonvacuity": "s 的单射性保证有限自然数值区间的原像有限。比如 x 大于等于一时至少包括数值一对应的下标。",
+      "quantifiers": "每个固定阶使用实变量 x 并令其趋于正无穷。求和下标遍历左端点满足截止条件的所有自然数下标。",
+      "scope_and_credit": "1951 年式（23）按右端点截断。1965、1979 和 1981 年按左端点截断，E145 明确计入等号。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在零阶，各间隔项都等于一。x 大于零且小于一时无项，Lean 在 x 等于零的全定义也不影响正无穷极限。",
+      "clause": "en-normalized-moment",
+      "conclusion": "整个有限和乘以实数倒数一除以 x。实数 atTop 给出正无穷方向，归一化使用截断值而非求和项数。",
+      "definitions": "Finset.sum 加总相邻差的 Real.rpow。两项先分别强制转为实数再相减，和原公式中的实数幂一致。",
+      "dependencies": "运算由 Mathlib 的 Finset.sum、实数除法、自然数到实数的强制转换和 Real.rpow 表达。",
+      "hypotheses": "各底数因严格递增而至少为一，实指数幂在全部要求的阶数上有意义。归一化只要求 x 最终为正。",
+      "nonvacuity": "以 x 等于三为例，间隔为一、一、二，归一化给出一除以三乘这些间隔对应阶次幂的和。",
+      "quantifiers": "在每个固定的 α 和 x 下，所有满足左端点截止条件的下标各贡献一次，之后才对实 x 取极限。",
+      "scope_and_credit": "E145 公式的归一化与指数原样保留。Chan 的式（3）给出右端点版本，其有限极限可通过相邻截断值转到本站的左端点版本。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零阶的有限极限已由密度给出。趋向正无穷的滤子排除截断值的初段，不受 x 等于零时函数值影响。",
+      "clause": "zh-finite-limit",
+      "conclusion": "肯定方向须为每阶得出有限极限。否定方向需给出某个非负实数阶并证明该阶不趋于任何实数 β。",
+      "definitions": "Filter.Tendsto 的值域是实数，源滤子是实数的 atTop，目标滤子是 β 的邻域 nhds β。",
+      "dependencies": "Filter.Tendsto、Filter.atTop 和 nhds 写明极限语义。题仓用 wishpool_solution 或 wishpool_disproof 核验相应方向。",
+      "hypotheses": "有限的含义由 β 的实数类型落实。x 的正性是最终成立的条件，故全定义函数和题面的正实数函数有同一极限。",
+      "nonvacuity": "实数 atTop 是非平凡滤子，每个实数下界都还有更大的截断值。因此收敛条件有确实的渐近含义。",
+      "quantifiers": "目标对每个非负实数 α 各自要求存在实数 β，使对应的整个归一化函数随实 x 趋于正无穷而收敛。",
+      "scope_and_credit": "原问只要求有限极限存在。Granville 的定理 4 在 abc 前提下解决正阶，本站无条件全称目标仍待正式证明或否证回执。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "32dccc3942ccdcef7453a0b7dc8fe361941c4767091172ba124ac47925795dec",
+  "repository": "lean4human/L4H-20261213-204613-27FC-ErdosSquarefreeGapMomentsConverge",
+  "reviewer_operation": "site-review-34JNRJqB601DcqUI-D-C8hJW_3kuuWF00VXzcPsmfMA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "E145 的主问整句覆盖任意非负实数阶与有限实极限。把 1951 年式（23）的 Cαx 加 o(x) 除以 x 即得有限极限。令 R 为按右端点截断、L 为按左端点截断的未归一化和。若 s_k≤x<s_(k+1)，则 L(x)=R(s_(k+1))，且 k≥2 时 R(x)=L(s_(k−1))。由无平方因子整数密度六除以圆周率平方得 s_k 渐近于 k 除以该密度，因此 s_(k+1)/x 和 s_(k−1)/x 都趋于一。同一固定阶的两种归一化极限等价且相等。整数端点使严格和含等号的截断可以挪到相邻整数，归一化因子之比趋于一。整数截断与实截断也等价，区间内的求和通过取整保持。1965 和 1981 年明确提出所有正阶，零阶由普通计数密度解决。若按 1951 或 1979 年的“every α”字面另考虑负阶，固定间隔频率给出各有限截断和的极限，而长度大于 T 的间隔每项至多 T 的 α 次幂，项数至多 x，故归一化尾项一致趋零。固定 Lean 既可肯定原问也可用一个失败阶否证原问。已核文献仅给出有限阶区间的无条件结果、等价命题和附加 abc 前提的全正阶结果。",
+  "source_digest": "ad34512fed95628720f30c48f8841afe96e7f650ea48248f9461de874f6fca0a",
+  "target_id": "proposition"
+}

@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $1=s_1<s_2<\\cdots$ list all positive squarefree integers in increasing order. A positive integer is squarefree if no prime square divides it.",
+      "id": "en-sequence",
+      "lean_fragment": "let s : ℕ → ℕ := Nat.nth (fun m : ℕ => Squarefree m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $1=s_1<s_2<\\cdots$ 按递增次序列出所有正的无平方因子整数。无平方因子指不被任何素数的平方整除。",
+      "id": "zh-enumeration",
+      "lean_fragment": "let s : ℕ → ℕ := Nat.nth (fun m : ℕ => Squarefree m)\n∀ α : ℝ, 0 ≤ α →\n  ∃ β : ℝ, Filter.Tendsto\n    (fun x : ℝ =>\n      (1 / x) * Finset.sum\n        ((Finset.Icc (0 : ℕ) ⌊x⌋₊).preimage s\n          (Nat.nth_injective (Nat.infinite_setOfPred_prime.mono (by\n            intro n hn\n            exact Irreducible.squarefree (irreducible_iff_nat_prime.mpr hn)))).injOn)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exist as a finite real number for every real $\\alpha\\ge 0$?",
+      "id": "en-orders",
+      "lean_fragment": "∀ α : ℝ, 0 ≤ α →\n  ∃ β : ℝ, Filter.Tendsto",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个非负实数 $\\alpha$，极限",
+      "id": "zh-orders",
+      "lean_fragment": "∀ α : ℝ, 0 ≤ α →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take $x>0$ real. The cutoff is imposed on the left endpoint $s_n$.",
+      "id": "real-cutoff",
+      "lean_fragment": "    (fun x : ℝ =>\n      (1 / x) * Finset.sum\n        ((Finset.Icc (0 : ℕ) ⌊x⌋₊).preimage s\n          (Nat.nth_injective (Nat.infinite_setOfPred_prime.mono (by\n            intro n hn\n            exact Irreducible.squarefree (irreducible_iff_nat_prime.mpr hn)))).injOn)\n        (fun n => Real.rpow ((s (n + 1) : ℝ) - (s n : ℝ)) α))\n    Filter.atTop (nhds β)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lim_{x\\to+\\infty}\\frac{1}{x}\\sum_{s_n\\le x}(s_{n+1}-s_n)^\\alpha$$",
+      "id": "en-normalized-moment",
+      "lean_fragment": "      (1 / x) * Finset.sum\n        ((Finset.Icc (0 : ℕ) ⌊x⌋₊).preimage s\n          (Nat.nth_injective (Nat.infinite_setOfPred_prime.mono (by\n            intro n hn\n            exact Irreducible.squarefree (irreducible_iff_nat_prime.mpr hn)))).injOn)\n        (fun n => Real.rpow ((s (n + 1) : ℝ) - (s n : ℝ)) α))\n    Filter.atTop (nhds β)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lim_{x\\to+\\infty}\\frac{1}{x}\\sum_{s_n\\le x}(s_{n+1}-s_n)^\\alpha$$\n\n是否都存在且为有限实数？",
+      "id": "zh-finite-limit",
+      "lean_fragment": "  ∃ β : ℝ, Filter.Tendsto\n    (fun x : ℝ =>\n      (1 / x) * Finset.sum\n        ((Finset.Icc (0 : ℕ) ⌊x⌋₊).preimage s\n          (Nat.nth_injective (Nat.infinite_setOfPred_prime.mono (by\n            intro n hn\n            exact Irreducible.squarefree (irreducible_iff_nat_prime.mpr hn)))).injOn)\n        (fun n => Real.rpow ((s (n + 1) : ℝ) - (s n : ℝ)) α))\n    Filter.atTop (nhds β)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9b337889479f2f446420186f9509db068b2a126b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition expresses convergence to a finite real number separately at each nonnegative real order. A proof establishes convergence at every order. A disproof identifies an order at which no finite real limit exists.",
+      "credit": "Paul Erdős posed the conjecture. Hooley proved convergence through order three, and Chan extended the unconditional range to orders strictly below fifteen quarters. Granville proved convergence at every positive order assuming the abc conjecture.",
+      "motivation": "Higher moments give longer gaps greater weight. Erdős asked whether the sum of those weighted gaps, divided by the cutoff, has a finite limit at every nonnegative real order.",
+      "statement": "Does the limit\n\n$$\\lim_{x\\to+\\infty}\\frac{1}{x}\\sum_{s_n\\le x}(s_{n+1}-s_n)^\\alpha$$\n\nexist as a finite real number for every real $\\alpha\\ge 0$?",
+      "title": "Erdős’s conjecture on moments of gaps between consecutive squarefree numbers"
+    },
+    "zh": {
+      "contribution": "Lean 命题逐阶表达非负实数阶的归一化间隔矩是否收敛到有限实数。证明需覆盖全部这些阶数。否证需确定一个阶数，并证明该阶没有有限实数极限。",
+      "credit": "保罗·埃尔德什提出猜想。Christopher Hooley 证明了直至三阶且包含三阶的情形，Tsz Ho Chan 把无条件范围推进到严格小于四分之十五。Andrew Granville 在 abc 猜想下证明了所有正阶情形。",
+      "motivation": "阶数越高，较长的间隔在求和中所占的权重越大。埃尔德什询问，把这些加权间隔的和除以截断值后，每个非负实数阶是否都有有限极限。",
+      "statement": "对每个非负实数 $\\alpha$，极限\n\n$$\\lim_{x\\to+\\infty}\\frac{1}{x}\\sum_{s_n\\le x}(s_{n+1}-s_n)^\\alpha$$\n\n是否都存在且为有限实数？",
+      "title": "埃尔德什关于相邻无平方因子数间隔各阶矩的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-204613-27FC-ErdosSquarefreeGapMomentsConverge",
+  "review_scope": {
+    "boundary_cases": "零阶是普通计数密度。当 x 正好等于某个无平方因子整数时，该数作为左端点的间隔计入。x 等于零的取值不影响 atTop。",
+    "correspondence": {
+      "conclusion": "每个 α 分别存在一个实数 β，使以左端点不超过 x 的间隔实数幂的和除以 x 后趋于 β。否证是某个允许阶数对所有实数候选极限都失败。",
+      "correspondence": "正实数 x 上，闭区间对自然数上端 ⌊x⌋₊ 取原像，逐项实现原式的左端点条件。强制转为实数后相减、Real.rpow、实数倒数和 Filter.Tendsto 保留原式的运算及极限。",
+      "definitions": "用 Nat.nth Squarefree 枚举自然数中的无平方因子整数。零不满足性质，首值为一。自然数下标由零起算，与原文从一下标起算逐项对应。",
+      "hypotheses": "α 是任意非负实数。截断变量 x 为实数，趋于正无穷时最终为正。平方自由性、递增性和相邻性由枚举保证，原问没有 abc 等额外假设。",
+      "reviewer": "site-review-34JNRJqB601DcqUI-D-C8hJW_3kuuWF00VXzcPsmfMA",
+      "scope": "目标覆盖 E145 全部非负实数阶，原稿与原论文的正阶问题仅多出已知的零阶。1981 年式（3.2）的指数矩问题和逐个间隔上界是分立的提问。",
+      "source_statement": "原始出处为 Paul Erdős 1951 年第 107 页式（23）。1965 年第 205 页式（22）、1979 年第 69 页式（5）和 1981 年第 176 页式（3.1）使用左端点。冻结题面采用 Bloom 索引 E145 主问题的含等号版本。"
+    },
+    "dependencies": "冻结文件仅导入 Mathlib。Nat.nth、素数与无平方因子事实、有限原像、Real.rpow 和实数滤子提供语义。固定 Formal Conjectures 文件是对照用的题面，准入及解答状态使用题仓正式回执。",
+    "domains": "下标是自然数，截断值和阶数均为实数，极限在实数邻域中取得。求和有限且可包括右端点超过 x 的最后一个间隔。",
+    "nonvacuity": "无穷多素数保证枚举无穷，任一间隔为正。实数 atTop 有任意大的截断值，阶数范围既含零阶也含超出已知无条件结果的阶数。",
+    "preparer": "site-publication-9b337889479f2f446420186f9509db068b2a126b",
+    "reviewer": "site-review-34JNRJqB601DcqUI-D-C8hJW_3kuuWF00VXzcPsmfMA",
+    "source_sha256": "ad34512fed95628720f30c48f8841afe96e7f650ea48248f9461de874f6fca0a",
+    "target_digest": "b78ef23f83ebeef6f22776a78737139074292d2c445960459d02c4e99b842e82"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "1951, page 107, equation (23) and its surrounding paragraph, with the right-endpoint cutoff. See 1965, page 205, equation (22), 1979, page 69, Section 6, equation (5), and 1981, page 176, Section 3, equation (3.1), for left-endpoint restatements. Erdős Problems 145 supplies the inclusive left-endpoint limit formulation.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the conjecture and sketched the second-order case. Christopher Hooley proved convergence through order three, inclusive. Michael Filaseta proved convergence below twenty-nine ninths and established the equivalence of the full positive-order conjecture with the squarefree short-interval conjecture. Andrew Granville records a further improvement by Filaseta and Ognian Trifonov. Martin N. Huxley extended the range to orders below eleven thirds and later to orders below fifty-nine sixteenths. Tsz Ho Chan extended it to all nonnegative orders strictly below fifteen quarters. Granville proved convergence at every positive order under the abc conjecture. Order zero follows from the ordinary density of squarefree integers.",
+    "revision": "9b337889479f2f446420186f9509db068b2a126b",
+    "sha256": "ad34512fed95628720f30c48f8841afe96e7f650ea48248f9461de874f6fca0a"
+  },
+  "source_digest": "ad34512fed95628720f30c48f8841afe96e7f650ea48248f9461de874f6fca0a",
+  "sources": {
+    "README.md": {
+      "sha256": "ad34512fed95628720f30c48f8841afe96e7f650ea48248f9461de874f6fca0a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet s : ℕ → ℕ := Nat.nth (fun m : ℕ => Squarefree m)\n∀ α : ℝ, 0 ≤ α →\n  ∃ β : ℝ, Filter.Tendsto\n    (fun x : ℝ =>\n      (1 / x) * Finset.sum\n        ((Finset.Icc (0 : ℕ) ⌊x⌋₊).preimage s\n          (Nat.nth_injective (Nat.infinite_setOfPred_prime.mono (by\n            intro n hn\n            exact Irreducible.squarefree (irreducible_iff_nat_prime.mpr hn)))).injOn)\n        (fun n => Real.rpow ((s (n + 1) : ℝ) - (s n : ℝ)) α))\n    Filter.atTop (nhds β)\n\n\n)\n",
+    "state": "preparing",
+    "target_digest": "b78ef23f83ebeef6f22776a78737139074292d2c445960459d02c4e99b842e82"
+  },
+  "target_id": "proposition"
+}
