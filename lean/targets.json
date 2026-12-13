@@ -13,11 +13,11 @@
     "proposition": {
       "kind": "open-question",
       "state": "preparing",
-      "target_digest": "98e17cce873d8990dd87041285e0099306ba7aee0810a860e154065f4c23ff58",
+      "target_digest": "b78ef23f83ebeef6f22776a78737139074292d2c445960459d02c4e99b842e82",
       "source": {
-        "revision": "ea0f036d6b6879e8b8932f3a02282cd9c53b2c7b",
+        "revision": "9b337889479f2f446420186f9509db068b2a126b",
         "path": "README.md",
-        "sha256": "15b649af523850db54d1282667cb186f33756f687d09f2510f6419ce47c3fd4f",
+        "sha256": "ad34512fed95628720f30c48f8841afe96e7f650ea48248f9461de874f6fca0a",
         "authors": [
           "Paul Erdős"
         ],
