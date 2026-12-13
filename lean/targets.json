@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "71187c2b49418018eb62c4dd57e60235a3b6dadc3427437bb5e7ec9b49444ed0",
-      "source": {
-        "revision": "872f6a9538303ce2e04477a56db9fbe1bee24875",
-        "path": "README.md",
-        "sha256": "bc252f7342a43b34c6892aa8334fd950571da102f1562a59ae3b1e7dad465c11",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "1951, page 107, equation (23) and its surrounding paragraph, with the right-endpoint cutoff. See 1965, page 205, equation (22), 1979, page 69, Section 6, equation (5), and 1981, page 176, Section 3, equation (3.1), for left-endpoint restatements. Erdős Problems 145 supplies the inclusive left-endpoint limit formulation.",
-        "prior_credit": "Paul Erdős posed the conjecture and sketched the second-order case. Christopher Hooley proved convergence through order three, inclusive. Michael Filaseta proved convergence below twenty-nine ninths and established the equivalence of the full positive-order conjecture with the squarefree short-interval conjecture. Andrew Granville records a further improvement by Filaseta and Ognian Trifonov. Martin N. Huxley extended the range to orders below eleven thirds and later to orders below fifty-nine sixteenths. Tsz Ho Chan extended it to all nonnegative orders strictly below fifteen quarters. Granville proved convergence at every positive order under the abc conjecture. Order zero follows from the ordinary density of squarefree integers."
-      },
       "reading": {
         "en": {
           "statement": "Does the limit\n\n$$\\lim_{x\\to+\\infty}\\frac{1}{x}\\sum_{s_n\\le x}(s_{n+1}-s_n)^\\alpha$$\n\nexist as a finite real number for every real $\\alpha\\ge 0$?",
@@ -35,7 +23,43 @@
           "title": "埃尔德什关于相邻无平方因子数间隔各阶矩的猜想",
           "value": "肯定答案将证明每个非负实数阶的归一化间隔矩都有有限极限。否定答案将给出一个非负实数阶，并证明该阶不存在有限极限。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "零阶对应密度六除以圆周率平方。一阶望远镜和给出极限一。单个间隔在左端点等于截断值时计入。实数上行滤子最终位于正实数，允许对零处及负截断作总化。",
+        "correspondence": {
+          "conclusion": "每个允许的阶各有一个有限实数 β 作为归一化和的极限，允许 β 随阶数改变。全称式的否定等价于某个允许阶没有任何有限实极限。",
+          "correspondence": "记 a_m 为前 m 个间隔幂的和。左端点截止在 x 属于 [s_m,s_{m+1}) 时给出 a_m，右端点截止在 x 属于 [s_{m+1},s_{m+2}) 时给出同一个 a_m。无平方因子数的正密度给出 s_m 渐近于 mπ²/6，所以这两个区间中各自的 x 与 s_m 之比均趋于一。两个归一化极限各自等价于 a_m/s_m 的极限。严格截止只改变区间端点归属，所用分母的比值仍趋于一。",
+          "definitions": "Lean 从下标零开始按序枚举无平方因子自然数，排除零并从一开始。实数间隔是相继两值的实数差。",
+          "hypotheses": "阶数是任意非负实数，截断点是最终为正的实数。无平方因子性由递增序列定义，无附加算术猜想。",
+          "reviewer": "site-review-VcIAuZBnV8k9cWK1F2kIHvpldmcfcumJIQnvWNZIDvo",
+          "scope": "此项只处理 Erdős Problems 145 的有限幂矩存在性。原文讨论的逐个间隔上界与指数矩有各自的结论。部分范围、短区间等价以及依赖 abc 的结果分别由各自引文归功。",
+          "source_statement": "Erdős 1951 年第 107 页式（23）询问各阶间隔幂的线性渐近式。1965 年第 205 页式（22）、1979 年第 69 页式（5）以及 1981 年第 176 页式（3.1）为左端点重述。Bloom 问题 145 的固定网页给出当前双语题面所用的含等号左端点极限。"
+        },
+        "dependencies": "当前文件直接导入 Mathlib，使用 Nat.nth、Squarefree、素数集合无限、Finset 前像及求和、自然数下取整、Real.rpow 和实滤子。外部论文只为题源、部分成果和边界核对提供证据。",
+        "domains": "序列下标与数列成员为自然数，截断、差值、实幂、阶数和极限在实数中解释。真值命题闭合。",
+        "evidence": {
+          "audit_sha256": "0b7be23ac825caa36101481cdc6dd79760c2d820be907892e244b1c670cd61e7",
+          "owner_pull_request": 3,
+          "proposal_sha256": "271a6cc607f6d525c39e3dc2a081b6faa711fc9a3d9bad329ab049e6a09af081"
+        },
+        "nonvacuity": "各个素数及一均无平方因子。无限且递增的枚举给出每个正间隔和实际非空的求和窗，任意高的非负实阶都在外层量词内。",
+        "preparer": "site-publication-872f6a9538303ce2e04477a56db9fbe1bee24875",
+        "reviewer": "site-review-VcIAuZBnV8k9cWK1F2kIHvpldmcfcumJIQnvWNZIDvo",
+        "source_sha256": "bc252f7342a43b34c6892aa8334fd950571da102f1562a59ae3b1e7dad465c11",
+        "target_digest": "71187c2b49418018eb62c4dd57e60235a3b6dadc3427437bb5e7ec9b49444ed0"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "1951, page 107, equation (23) and its surrounding paragraph, with the right-endpoint cutoff. See 1965, page 205, equation (22), 1979, page 69, Section 6, equation (5), and 1981, page 176, Section 3, equation (3.1), for left-endpoint restatements. Erdős Problems 145 supplies the inclusive left-endpoint limit formulation.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the conjecture and sketched the second-order case. Christopher Hooley proved convergence through order three, inclusive. Michael Filaseta proved convergence below twenty-nine ninths and established the equivalence of the full positive-order conjecture with the squarefree short-interval conjecture. Andrew Granville records a further improvement by Filaseta and Ognian Trifonov. Martin N. Huxley extended the range to orders below eleven thirds and later to orders below fifty-nine sixteenths. Tsz Ho Chan extended it to all nonnegative orders strictly below fifteen quarters. Granville proved convergence at every positive order under the abc conjecture. Order zero follows from the ordinary density of squarefree integers.",
+        "revision": "872f6a9538303ce2e04477a56db9fbe1bee24875",
+        "sha256": "bc252f7342a43b34c6892aa8334fd950571da102f1562a59ae3b1e7dad465c11"
+      },
+      "state": "ready",
+      "target_digest": "71187c2b49418018eb62c4dd57e60235a3b6dadc3427437bb5e7ec9b49444ed0"
     }
   }
 }
