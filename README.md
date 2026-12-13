@@ -1,3 +1,23 @@
+# Erdős’s conjecture on moments of gaps between consecutive squarefree numbers
+
+## Original statement
+
+Does the limit
+
+$$\lim_{x\to+\infty}\frac{1}{x}\sum_{s_n\le x}(s_{n+1}-s_n)^\alpha$$
+
+exist as a finite real number for every real $\alpha\ge 0$?
+
+## Source or original work
+
+Paul Erdős, Some problems and results in elementary number theory, 1951, page 107, equation (23). Left-endpoint formulation in Erdős Problems 145.
+
+## Definitions and assumptions
+
+Let $1=s_1<s_2<\cdots$ list all positive squarefree integers in increasing order. A positive integer is squarefree if no prime square divides it. Take $x>0$ real. The cutoff is imposed on the left endpoint $s_n$.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
