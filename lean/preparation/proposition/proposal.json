@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A positive integer is squarefree if no prime square divides it.",
+      "id": "squarefree-predicate",
+      "lean_fragment": "(fun m : ℕ => Squarefree m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $1=s_1<s_2<\\cdots$ list all positive squarefree integers in increasing order.",
+      "id": "ordered-enumeration",
+      "lean_fragment": "let s : ℕ → ℕ := Nat.nth (fun m : ℕ => Squarefree m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every real $\\alpha\\ge 0$?",
+      "id": "nonnegative-real-orders",
+      "lean_fragment": "∀ α : ℝ, 0 ≤ α →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "取实数 $x>0$，按间隔左端点 $s_n$ 截断求和。",
+      "id": "positive-real-cutoff",
+      "lean_fragment": "fun x : ℝ =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{s_n\\le x}",
+      "id": "inclusive-left-endpoint",
+      "lean_fragment": "((Finset.Icc (0 : ℕ) ⌊x⌋₊).preimage s\n          (Nat.nth_injective (Nat.infinite_setOfPred_prime.mono (by\n            intro n hn\n            exact (Nat.squarefree_and_prime_pow_iff_prime.mpr hn).1))).injOn)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{1}{x}\\sum_{s_n\\le x}(s_{n+1}-s_n)^\\alpha",
+      "id": "normalized-gap-moment",
+      "lean_fragment": "(1 / x) * Finset.sum\n        ((Finset.Icc (0 : ℕ) ⌊x⌋₊).preimage s\n          (Nat.nth_injective (Nat.infinite_setOfPred_prime.mono (by\n            intro n hn\n            exact (Nat.squarefree_and_prime_pow_iff_prime.mpr hn).1))).injOn)\n        (fun n => Real.rpow ((s (n + 1) : ℝ) - (s n : ℝ)) α)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exist as a finite real number",
+      "id": "finite-limit",
+      "lean_fragment": "∃ β : ℝ, Filter.Tendsto",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lim_{x\\to+\\infty}",
+      "id": "limit-direction",
+      "lean_fragment": "Filter.atTop (nhds β)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-872f6a9538303ce2e04477a56db9fbe1bee24875",
+  "reading": {
+    "en": {
+      "contribution": "This target encodes the existence of a finite limiting moment for each nonnegative real order. It fixes the sequence of squarefree integers and includes a gap whenever its left endpoint meets the cutoff.",
+      "credit": "Paul Erdős posed the conjecture and outlined the second-order argument. Hooley, Filaseta, Trifonov, Huxley and Chan advanced the unconditional range. Filaseta related the conjecture to squarefree numbers in short intervals. Granville established convergence at every positive order under the abc conjecture.",
+      "motivation": "Gap moments quantify the contribution of long gaps between consecutive squarefree integers. Higher orders attach more weight to the longest gaps.",
+      "statement": "Does the limit\n\n$$\\lim_{x\\to+\\infty}\\frac{1}{x}\\sum_{s_n\\le x}(s_{n+1}-s_n)^\\alpha$$\n\nexist as a finite real number for every real $\\alpha\\ge 0$?",
+      "title": "Erdős’s conjecture on moments of gaps between consecutive squarefree numbers"
+    },
+    "zh": {
+      "contribution": "这个目标把原问写成闭合命题。它要求每个非负实数阶各有有限极限，并在间隔左端点不超过截断值时计入相应间隔。",
+      "credit": "保罗·埃尔德什提出猜想并勾勒二阶论证。霍利、菲拉塞塔、特里福诺夫、赫胥黎和 Tsz Ho Chan 的研究逐步扩大无条件成立的范围。菲拉塞塔建立与短区间猜想的等价性。格兰维尔在 abc 猜想下证明每个正实数阶都收敛。",
+      "motivation": "相邻无平方因子数的间隔有长有短。阶数越高，长间隔对归一化总和的影响越大。",
+      "statement": "对每个非负实数 $\\alpha$，极限\n\n$$\\lim_{x\\to+\\infty}\\frac{1}{x}\\sum_{s_n\\le x}(s_{n+1}-s_n)^\\alpha$$\n\n是否都存在且为有限实数？",
+      "title": "埃尔德什关于相邻无平方因子数间隔各阶矩的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-204613-27FC-ErdosSquarefreeGapMomentsConverge",
+  "review_scope": {
+    "boundary_cases": "零阶对应密度六除以圆周率平方。一阶望远镜和给出极限一。单个间隔在左端点等于截断值时计入。实数上行滤子最终位于正实数，允许对零处及负截断作总化。",
+    "correspondence": {
+      "conclusion": "每个允许的阶各有一个有限实数 β 作为归一化和的极限，允许 β 随阶数改变。全称式的否定等价于某个允许阶没有任何有限实极限。",
+      "correspondence": "记 a_m 为前 m 个间隔幂的和。左端点截止在 x 属于 [s_m,s_{m+1}) 时给出 a_m，右端点截止在 x 属于 [s_{m+1},s_{m+2}) 时给出同一个 a_m。无平方因子数的正密度给出 s_m 渐近于 mπ²/6，所以这两个区间中各自的 x 与 s_m 之比均趋于一。两个归一化极限各自等价于 a_m/s_m 的极限。严格截止只改变区间端点归属，所用分母的比值仍趋于一。",
+      "definitions": "Lean 从下标零开始按序枚举无平方因子自然数，排除零并从一开始。实数间隔是相继两值的实数差。",
+      "hypotheses": "阶数是任意非负实数，截断点是最终为正的实数。无平方因子性由递增序列定义，无附加算术猜想。",
+      "reviewer": "site-review-VcIAuZBnV8k9cWK1F2kIHvpldmcfcumJIQnvWNZIDvo",
+      "scope": "此项只处理 Erdős Problems 145 的有限幂矩存在性。原文讨论的逐个间隔上界与指数矩有各自的结论。部分范围、短区间等价以及依赖 abc 的结果分别由各自引文归功。",
+      "source_statement": "Erdős 1951 年第 107 页式（23）询问各阶间隔幂的线性渐近式。1965 年第 205 页式（22）、1979 年第 69 页式（5）以及 1981 年第 176 页式（3.1）为左端点重述。Bloom 问题 145 的固定网页给出当前双语题面所用的含等号左端点极限。"
+    },
+    "dependencies": "当前文件直接导入 Mathlib，使用 Nat.nth、Squarefree、素数集合无限、Finset 前像及求和、自然数下取整、Real.rpow 和实滤子。外部论文只为题源、部分成果和边界核对提供证据。",
+    "domains": "序列下标与数列成员为自然数，截断、差值、实幂、阶数和极限在实数中解释。真值命题闭合。",
+    "nonvacuity": "各个素数及一均无平方因子。无限且递增的枚举给出每个正间隔和实际非空的求和窗，任意高的非负实阶都在外层量词内。",
+    "preparer": "site-publication-872f6a9538303ce2e04477a56db9fbe1bee24875",
+    "reviewer": "site-review-VcIAuZBnV8k9cWK1F2kIHvpldmcfcumJIQnvWNZIDvo",
+    "source_sha256": "bc252f7342a43b34c6892aa8334fd950571da102f1562a59ae3b1e7dad465c11",
+    "target_digest": "71187c2b49418018eb62c4dd57e60235a3b6dadc3427437bb5e7ec9b49444ed0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "1951, page 107, equation (23) and its surrounding paragraph, with the right-endpoint cutoff. See 1965, page 205, equation (22), 1979, page 69, Section 6, equation (5), and 1981, page 176, Section 3, equation (3.1), for left-endpoint restatements. Erdős Problems 145 supplies the inclusive left-endpoint limit formulation.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the conjecture and sketched the second-order case. Christopher Hooley proved convergence through order three, inclusive. Michael Filaseta proved convergence below twenty-nine ninths and established the equivalence of the full positive-order conjecture with the squarefree short-interval conjecture. Andrew Granville records a further improvement by Filaseta and Ognian Trifonov. Martin N. Huxley extended the range to orders below eleven thirds and later to orders below fifty-nine sixteenths. Tsz Ho Chan extended it to all nonnegative orders strictly below fifteen quarters. Granville proved convergence at every positive order under the abc conjecture. Order zero follows from the ordinary density of squarefree integers.",
+    "revision": "872f6a9538303ce2e04477a56db9fbe1bee24875",
+    "sha256": "bc252f7342a43b34c6892aa8334fd950571da102f1562a59ae3b1e7dad465c11"
+  },
+  "source_digest": "bc252f7342a43b34c6892aa8334fd950571da102f1562a59ae3b1e7dad465c11",
+  "sources": {
+    "README.md": {
+      "sha256": "bc252f7342a43b34c6892aa8334fd950571da102f1562a59ae3b1e7dad465c11"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet s : ℕ → ℕ := Nat.nth (fun m : ℕ => Squarefree m)\n∀ α : ℝ, 0 ≤ α →\n  ∃ β : ℝ, Filter.Tendsto\n    (fun x : ℝ =>\n      (1 / x) * Finset.sum\n        ((Finset.Icc (0 : ℕ) ⌊x⌋₊).preimage s\n          (Nat.nth_injective (Nat.infinite_setOfPred_prime.mono (by\n            intro n hn\n            exact (Nat.squarefree_and_prime_pow_iff_prime.mpr hn).1))).injOn)\n        (fun n => Real.rpow ((s (n + 1) : ℝ) - (s n : ℝ)) α))\n    Filter.atTop (nhds β)\n\n\n)\n",
+    "state": "preparing",
+    "target_digest": "71187c2b49418018eb62c4dd57e60235a3b6dadc3427437bb5e7ec9b49444ed0"
+  },
+  "target_id": "proposition"
+}
