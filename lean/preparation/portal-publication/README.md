@@ -18,7 +18,7 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 ## Source or original work
 
-    Paul Erdős, Some problems and results in elementary number theory, 1951, page 107, equation (23). Left-endpoint formulation in Erdős Problems 145.
+    Paul Erdős, Some problems and results in elementary number theory, 1951, page 107, equation (23), states the conjecture as a linear asymptotic with a right-endpoint cutoff. Erdős restates it with a left-endpoint cutoff in Some unconventional problems in number theory, 1979, page 69, Section 6, equation (5). Erdős Problems 145 gives the inclusive left-endpoint limit for all nonnegative real orders.
 
 ## Definitions and assumptions
 
@@ -28,11 +28,11 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 Authors: Paul Erdős
 
-Location: 1951 journal edition, page 107, equation (23) and the sentences immediately preceding and following it. The left-endpoint formulation is given in the 1979 journal article, Section 6, equation (5), and in Erdős Problems 145.
+Location: 1951, page 107, equation (23) and its surrounding paragraph, with the right-endpoint cutoff. See 1965, page 205, equation (22), 1979, page 69, Section 6, equation (5), and 1981, page 176, Section 3, equation (3.1), for left-endpoint restatements. Erdős Problems 145 supplies the inclusive left-endpoint limit formulation.
 
-Paul Erdős initiated the moment problem. Christopher Hooley, Michael Filaseta, Ognian Trifonov, Martin Huxley and Tsz Ho Chan extended the available ranges. Andrew Granville established the positive answer under the abc conjecture. Michael Filaseta proved equivalence with the subpower gap conjecture.
+Paul Erdős posed the conjecture and sketched the second-order case. Christopher Hooley proved convergence through order three, inclusive. Michael Filaseta proved convergence below twenty-nine ninths and established the equivalence of the full positive-order conjecture with the squarefree short-interval conjecture. Andrew Granville records a further improvement by Filaseta and Ognian Trifonov. Martin N. Huxley extended the range to orders below eleven thirds and later to orders below fifty-nine sixteenths. Tsz Ho Chan extended it to all nonnegative orders strictly below fifteen quarters. Granville proved convergence at every positive order under the abc conjecture. Order zero follows from the ordinary density of squarefree integers.
 
-Previous manuscript commit: `0a89570467b53d6bdda1813897ba31e0dc23e6b9`
+Previous manuscript commit: `cab73850c079d694ac363285b1bb821c0f4e9c6f`
 
 ## 中文题名
 
@@ -52,4 +52,4 @@ $$\lim_{x\to+\infty}\frac{1}{x}\sum_{s_n\le x}(s_{n+1}-s_n)^\alpha$$
 
 ## 中文来源说明
 
-保罗·埃尔德什，《初等数论的若干问题与结果》，1951 年，第 107 页式 (23)。左端点表述见埃尔德什问题 145。
+保罗·埃尔德什在《初等数论的若干问题与结果》（1951 年）第 107 页式（23）中提出猜想，按右端点截断并写成线性渐近式。他在《数论中的若干非常规问题》（1979 年）第 69 页第 6 节式（5）改用左端点。埃尔德什问题 145 对每个非负实数阶询问按左端点截断的归一化极限，并计入左端点等于截断值的项。
