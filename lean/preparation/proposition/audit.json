@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "首项是一，次项是二，Lean 索引分别为零与一。零不会作为间隔端点出现。",
+      "clause": "squarefree-sequence",
+      "conclusion": "每个无平方因子正整数出现一次，且相邻的 n 和 n 加一对应数列中相邻两项，提供原问要求的全部间隔。",
+      "definitions": "Nat.nth 按自然数顺序提取满足 Squarefree 的第 n 个值。自然数零不满足 Squarefree，一满足，因此索引零对应原题第一项。",
+      "dependencies": "Mathlib 的 Squarefree 判定自然数的平方自由性。对于正自然数，这等价于任何素数的平方均不整除它。",
+      "hypotheses": "序列由谓词直接确定。Nat.squarefree_infinite 给出无穷多个成立点，使枚举对所有自然数索引有效。",
+      "nonvacuity": "一和二即构成第一个实际间隔，无穷性保证任何进入和式的左端点都有后继。",
+      "quantifiers": "同一列全部无平方因子正整数用于每个实数截断值和每个阶数。更换指数时序列固定。",
+      "scope_and_credit": "E145 及 Erdős 1979 年第 6 节讨论全部相邻无平方因子数。固定 Formal Conjectures 的 s 使用同一枚举。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "例如 x 等于一时收录第一项且次项二超过 x。x 处于一和二之间时索引集合相同。",
+      "clause": "left-endpoint-cutoff",
+      "conclusion": "每个左端点不超过 x 的相邻间隔恰贡献一次。取原像保留求和的序号，右端点由取值函数使用。",
+      "definitions": "闭区间 Icc 的自然数上界为 x 的下取整。preimage s 取所有像落入闭区间的索引，injOn 证据保证索引无碰撞。",
+      "dependencies": "Nat.nth_injective 以 Nat.squarefree_infinite 得到全局单射，其 injOn 实例满足 Finset.preimage 的单射条件。",
+      "hypotheses": "在最终 x 大于零的范围内，自然数 d 满足 d ≤ ⌊x⌋₊ 当且仅当 d 作为实数满足 d ≤ x。下界零自动满足。",
+      "nonvacuity": "对每个 x 至少为一，首索引都在闭区间原像内。截断值趋向无穷时会逐个纳入全部索引。",
+      "quantifiers": "每个截断值各取一张索引表。对每个自然数索引，只以它的左端点与当前实数 x 比较。",
+      "scope_and_credit": "Bloom 第 145 题明确写左端点小于等于截断值。Erdős 的右端点版本和严格左端点版本可经极限换算。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "间隔为一时任意阶的贡献都是一。α 等于零时所有正底数均贡献一，半整数阶也有定义。",
+      "clause": "consecutive-gap-power",
+      "conclusion": "有限和式的每项为相邻端点之差整体取 α 次幂，符合双语显示公式的括号和上标。",
+      "definitions": "先将 s (n + 1) 和 s n 分别强制转换为实数，再相减并施加 Real.rpow。所得底数是相邻差的实数值。",
+      "dependencies": "严格递增的 Nat.nth 序列给出正的实底数。Mathlib 的 Real.rpow 在正实底数上表示实指数幂。",
+      "hypotheses": "Squarefree 的递增枚举保证每个间隔至少为一，所以底数为正，适用于任意非负实指数。",
+      "nonvacuity": "间隔一出现在一和二之间，间隔二可见于三和五之间，和式确实可随阶数变化。",
+      "quantifiers": "对每个纳入的 n 取同一个后继 n 加一，并以这个和式所固定的实指数 α 对间隔取幂。",
+      "scope_and_credit": "原问是相邻差的幂矩。1981 年同节式（3.2）讨论对间隔取指数函数，属于另外的陈述。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x 等于零和负值的函数取值不进入正向极限。整数之间的 x 仍使用自己的实数倒数。",
+      "clause": "real-positive-tail",
+      "conclusion": "Lean 比较的是实数 x 连续趋向正无穷时的值，和中只对筛选条件使用下取整。",
+      "definitions": "Filter.atTop 在实数上由上尾集合生成。对实数有序域，最终可以要求 x 大于任意给定实数。",
+      "dependencies": "Mathlib 的实数拓扑与有序结构解释 atTop 和 nhds，⌊x⌋₊ 提供仅供索引边界使用的自然数下取整。",
+      "hypotheses": "论文题面使用 x 大于零。atTop 自带最终 x 大于零的性质，允许用全域函数表达相同的正向极限。",
+      "nonvacuity": "实数无上界，atTop 的每个由有限阈值确定的尾部都非空，因而产生实质的收敛要求。",
+      "quantifiers": "固定 α 与候选 β 后，fun x : ℝ 遍历实数，由 atTop 选择趋向正无穷的尾部。",
+      "scope_and_credit": "Bloom 原问的极限变量记作 x 并趋向无穷。英文和中文假设均显式说明 x 为正实数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "固定非整数 x 时，求和集合与其下取整相同，但归一化分母仍是 x。零阶归一化得到无平方因子数的计数除以 x。",
+      "clause": "inverse-cutoff-normalization",
+      "conclusion": "此处归一化分母恰是截断变量 x。它与论文写作线性主项除以 x 后得到的归一化相同。",
+      "definitions": "Finset.sum 的值域由实数幂确定为 ℝ。1 / x 是实数除法，乘法作用于累加完毕的和。",
+      "dependencies": "Mathlib 的 Finset.sum 与 ℝ 的除法直接对应原式。零阶已知极限来自 1981 年第 176 页第 3 节的计数渐近。",
+      "hypotheses": "在所取极限的尾部 x 大于零，倒数与题面通常的算术定义一致。",
+      "nonvacuity": "按每个 x 的项数约为 x 乘以正密度，所以除以 x 给出有实质的平均量，零阶极限为六除以圆周率平方。",
+      "quantifiers": "每个实截断值 x 先构成该处的有限间隔和，再对整和乘同一个仅依赖 x 的实数因子。",
+      "scope_and_credit": "Erdős 1979 年式（5）与 Bloom 第 145 题直接写出 x 的倒数。1951 年式（23）使用等价的线性渐近写法。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "α 等于零满足前提。α 等于 15/4 也满足前提，Chan 的严格上界未覆盖这个阶。",
+      "clause": "all-nonnegative-real-orders",
+      "conclusion": "零、正的非整数及任意大的正实数都要有各自有限的极限。证明某个有界阶数区间只能完成部分目标。",
+      "definitions": "0 ≤ α → 在 Lean 中是其后结论的前提，精确给出含零的实数半轴。",
+      "dependencies": "常数零的类型由 α 确定为 ℝ。指数传给 Mathlib 的 Real.rpow，实数域未被整数幂缩小。",
+      "hypotheses": "除 α 非负外没有关于 α 的整数性、有理性或上界约束。指数条件也不引入任何数论猜想。",
+      "nonvacuity": "例如 α 等于零、二分之一和四都满足条件。自然密度可解决首例，当前引文所证范围仍留下更高阶。",
+      "quantifiers": "∀ α : ℝ 在存在 β 之前。逐个非负实数 α 可有不同的 β，因而无需关于 α 的一致收敛。",
+      "scope_and_credit": "Bloom 明示全体非负实阶。Hooley 覆盖至三且含三，Chan 覆盖严格低于四分之十五。Granville 的正阶全范围需要 abc。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "如果某阶只趋向正无穷，则不存在该阶所需的实 β。若在两个趋向无穷的子列有不同极限，也排除任何共同的 β。",
+      "clause": "finite-real-limit",
+      "conclusion": "证明 wishpool_target_prop 对应原问的肯定答案。证明其否定对应原问的否定答案，包括发散到无穷或无有限极限的振荡。",
+      "definitions": "Filter.Tendsto 将实数 atTop 映到实 β 的邻域滤子，正好表示通常实数极限。",
+      "dependencies": "Mathlib 的 Filter.Tendsto、atTop 和 nhds 给出极限语义。固定 Formal Conjectures 主声明的 sorry 未提供证明体。",
+      "hypotheses": "有限极限由 β : ℝ 的类型保证。其存在性没有增加收敛速度、极限闭式或统一常数的约束。",
+      "nonvacuity": "零阶具有可检验的实极限，说明表达式有具体行为。全称结论仍须为每个更高阶提供存在性。",
+      "quantifiers": "每个合格的 α 之后存在实数 β。经典否定等价于存在某个非负实阶，对每个实 β 都不趋向其邻域。",
+      "scope_and_credit": "原问只询问有限极限是否存在。此次文本审核支持原问与目标的对应，本站证明状态须有独立的正式验证回执。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3e80d27827a60adb6409f24a3ee451a49cad041d61fba06e6059ebaf2bb2cf32",
+  "repository": "lean4human/L4H-20261213-204613-27FC-ErdosSquarefreeGapMomentsConverge",
+  "reviewer_operation": "site-review-cLW3PXuL5s_XJQwXEfcOaGwcjXBQAWN5MhoGNICfaWo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Bloom 的固定题干只有一项 E145，直接询问每个非负实阶的左端点闭截断和除以 x 后是否收敛。Erdős 1951 年第 107 页式（23）按右端点给出线性渐近，1965 年第 205 页式（22）、1979 年第 69 页式（5）和 1981 年第 176 页式（3.1）改按严格左端点。严格截断与闭截断可将 x 换为 ⌊x⌋+1 或 ⌈x⌉−1，除以新的截断值只乘趋于一的比率。对固定阶写 d_k=s_{k+1}−s_k，令 s_k≤x<s_{k+1}，左闭和在 x 处是前 k 项，右闭和在 s_{k+1} 处也是前 k 项。反向比较时，右闭和在 x 处是前 k−1 项，与左闭和在 s_{k−1} 处相同。squarefree 密度 δ=6/π²>0 给出 s_k∼k/δ，所以两向换算中的截断值之比都趋于一。零阶由该密度成立。此转换对每个固定阶有效，无需更强的间隔上界。冻结命题保存了 E145 全部域、逐阶量词、截断、归一化和有限极限，证明命题或其否定即可回答原问。",
+  "source_digest": "15b649af523850db54d1282667cb186f33756f687d09f2510f6419ce47c3fd4f",
+  "target_id": "proposition"
+}
