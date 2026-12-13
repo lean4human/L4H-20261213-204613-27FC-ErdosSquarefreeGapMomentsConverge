@@ -15,14 +15,14 @@
       "state": "preparing",
       "target_digest": "98e17cce873d8990dd87041285e0099306ba7aee0810a860e154065f4c23ff58",
       "source": {
-        "revision": "cab73850c079d694ac363285b1bb821c0f4e9c6f",
+        "revision": "ea0f036d6b6879e8b8932f3a02282cd9c53b2c7b",
         "path": "README.md",
-        "sha256": "758f40b71e4a72a6f42929a3907b2e2a2a4dfe83ae10774fa7f129dce60cf337",
+        "sha256": "15b649af523850db54d1282667cb186f33756f687d09f2510f6419ce47c3fd4f",
         "authors": [
           "Paul Erdős"
         ],
-        "locator": "1951 journal edition, page 107, equation (23) and the sentences immediately preceding and following it. The left-endpoint formulation is given in the 1979 journal article, Section 6, equation (5), and in Erdős Problems 145.",
-        "prior_credit": "Paul Erdős initiated the moment problem. Christopher Hooley, Michael Filaseta, Ognian Trifonov, Martin Huxley and Tsz Ho Chan extended the available ranges. Andrew Granville established the positive answer under the abc conjecture. Michael Filaseta proved equivalence with the subpower gap conjecture."
+        "locator": "1951, page 107, equation (23) and its surrounding paragraph, with the right-endpoint cutoff. See 1965, page 205, equation (22), 1979, page 69, Section 6, equation (5), and 1981, page 176, Section 3, equation (3.1), for left-endpoint restatements. Erdős Problems 145 supplies the inclusive left-endpoint limit formulation.",
+        "prior_credit": "Paul Erdős posed the conjecture and sketched the second-order case. Christopher Hooley proved convergence through order three, inclusive. Michael Filaseta proved convergence below twenty-nine ninths and established the equivalence of the full positive-order conjecture with the squarefree short-interval conjecture. Andrew Granville records a further improvement by Filaseta and Ognian Trifonov. Martin N. Huxley extended the range to orders below eleven thirds and later to orders below fifty-nine sixteenths. Tsz Ho Chan extended it to all nonnegative orders strictly below fifteen quarters. Granville proved convergence at every positive order under the abc conjecture. Order zero follows from the ordinary density of squarefree integers."
       },
       "reading": {
         "en": {
