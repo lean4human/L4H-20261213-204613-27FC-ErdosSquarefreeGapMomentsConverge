@@ -32,7 +32,7 @@ Location: 1951, page 107, equation (23) and its surrounding paragraph, with the 
 
 Paul Erdős posed the conjecture and sketched the second-order case. Christopher Hooley proved convergence through order three, inclusive. Michael Filaseta proved convergence below twenty-nine ninths and established the equivalence of the full positive-order conjecture with the squarefree short-interval conjecture. Andrew Granville records a further improvement by Filaseta and Ognian Trifonov. Martin N. Huxley extended the range to orders below eleven thirds and later to orders below fifty-nine sixteenths. Tsz Ho Chan extended it to all nonnegative orders strictly below fifteen quarters. Granville proved convergence at every positive order under the abc conjecture. Order zero follows from the ordinary density of squarefree integers.
 
-Previous manuscript commit: `ea0f036d6b6879e8b8932f3a02282cd9c53b2c7b`
+Previous manuscript commit: `9b337889479f2f446420186f9509db068b2a126b`
 
 ## 中文题名
 
